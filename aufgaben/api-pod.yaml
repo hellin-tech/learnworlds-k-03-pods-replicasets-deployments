@@ -1,0 +1,29 @@
+# TODO: Vervollständige dieses Pod-Manifest
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-server
+  namespace: novatech-dev
+  labels:
+    app: api-server
+    version: "1.2.0"
+spec:
+  containers:
+  - name: api
+    image: nginx:1.25-alpine  # Simuliert den API-Server
+    ports:
+    - containerPort: 80
+      name: http
+    # TODO: Füge Resource Requests und Limits hinzu
+    #   requests: cpu 100m, memory 128Mi
+    #   limits: cpu 500m, memory 256Mi
+    resources:
+      # Dein Code hier
+
+    # TODO: Füge eine Liveness-Probe hinzu (HTTP GET auf / Port 80)
+    livenessProbe:
+      # Dein Code hier
+
+    # TODO: Füge eine Readiness-Probe hinzu
+    readinessProbe:
+      # Dein Code hier

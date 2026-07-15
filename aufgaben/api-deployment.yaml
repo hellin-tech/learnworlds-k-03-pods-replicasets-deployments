@@ -1,0 +1,27 @@
+# TODO: Erstelle ein Deployment für NovaTechs API-Server
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-server
+  namespace: novatech-dev
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: api-server
+  # TODO: Konfiguriere die Rolling-Update-Strategie
+  #   maxSurge: 1, maxUnavailable: 0 (Zero-Downtime)
+  strategy:
+    # Dein Code hier
+
+  template:
+    metadata:
+      labels:
+        app: api-server
+    spec:
+      containers:
+      - name: api
+        image: nginx:1.25-alpine
+        ports:
+        - containerPort: 80
+        # TODO: Resources, Liveness-Probe, Readiness-Probe
